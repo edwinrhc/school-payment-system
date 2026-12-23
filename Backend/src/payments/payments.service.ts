@@ -1,5 +1,6 @@
 import {
-  ConflictException, ForbiddenException,
+  ConflictException,
+  ForbiddenException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
@@ -89,7 +90,11 @@ export class PaymentsService {
   /**
    * Marcar un pago como pagado
    */
-  async markAsPaid(paymentId: number, currentUserId: number, currentRole: UserRole) {
+  async markAsPaid(
+    paymentId: number,
+    currentUserId: number,
+    currentRole: UserRole,
+  ) {
     const payment = await this.prisma.payment.findUnique({
       where: { id: paymentId },
       include: { student: true },
@@ -104,8 +109,13 @@ export class PaymentsService {
     }
 
     // Si es PARENT, valide que el alumno sea suyo
-    if(currentRole === UserRole.PARENT && payment.student.parentId !== currentUserId){
-      throw new ForbiddenException('No puedes pagar un alumno que no es tu hijo')
+    if (
+      currentRole === UserRole.PARENT &&
+      payment.student.parentId !== currentUserId
+    ) {
+      throw new ForbiddenException(
+        'No puedes pagar un alumno que no es tu hijo',
+      );
     }
 
     return this.prisma.payment.update({

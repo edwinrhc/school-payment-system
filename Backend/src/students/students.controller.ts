@@ -22,25 +22,24 @@ import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { UserRole } from '@prisma/client';
 import { Roles } from '../auth/decorators/roles.decorator';
 
-
 @ApiBearerAuth()
-@UseGuards(JwtAuthGuard,RolesGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 @ApiTags('Students')
 @Controller('students')
 export class StudentsController {
   constructor(private readonly studentsService: StudentsService) {}
 
   @Post()
-  @ApiOperation({summary:'Crear estudiante'})
-  @ApiResponse({status: 201, description: 'Estudiante creado'})
-  @ApiResponse({status: 400, description: 'Datos inválidos'})
+  @ApiOperation({ summary: 'Crear estudiante' })
+  @ApiResponse({ status: 201, description: 'Estudiante creado' })
+  @ApiResponse({ status: 400, description: 'Datos inválidos' })
   @Roles(UserRole.ADMIN)
   create(@Body() dto: CreateStudentDto) {
     return this.studentsService.create(dto);
   }
 
-  @ApiOperation({summary:'Listar estudiante'})
-  @ApiResponse({status: 200, description: 'Retorna todos los estudiantes'})
+  @ApiOperation({ summary: 'Listar estudiante' })
+  @ApiResponse({ status: 200, description: 'Retorna todos los estudiantes' })
   @Roles(UserRole.ADMIN)
   @Get()
   findAll() {
@@ -48,15 +47,15 @@ export class StudentsController {
   }
 
   @Get(':id')
-  @ApiOperation({summary:'Obtener estudiante por ID'})
-  @ApiResponse({status: 200, description: 'Obtener estudiante por ID'})
-  @ApiResponse({status: 404, description: 'Estudiante no encontrado'})
+  @ApiOperation({ summary: 'Obtener estudiante por ID' })
+  @ApiResponse({ status: 200, description: 'Obtener estudiante por ID' })
+  @ApiResponse({ status: 404, description: 'Estudiante no encontrado' })
   @Roles(UserRole.ADMIN)
   findOne(@Param('id') id: string) {
     return this.studentsService.findOne(+id);
   }
 
-/*  @Get('parent/:id')
+  /*  @Get('parent/:id')
   @ApiOperation({summary:'Obtener estudiante por ID'})
   @ApiResponse({status: 200, description: 'Obtener estudiante por ID'})
   @ApiResponse({status: 400, description: 'Estudiante no encontrado'})

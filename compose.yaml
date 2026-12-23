@@ -1,0 +1,25 @@
+name: school-payment-system
+
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--lower-case-table-names=1"]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: school_payment
+      MYSQL_USER: school_app
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Configurar MYSQL_PASSWORD en .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configurar MYSQL_ROOT_PASSWORD en .env}
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data_case_insensitive:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=TCP -h 127.0.0.1 -u \"$$MYSQL_USER\" -D \"$$MYSQL_DATABASE\" -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+volumes:
+  mysql_data_case_insensitive:

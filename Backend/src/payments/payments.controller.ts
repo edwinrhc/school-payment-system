@@ -36,11 +36,9 @@ export class PaymentsController {
 
   @Get('student/:id')
   @ApiOperation({ summary: 'Listar pagos de un alumno' })
-  getByStudents(@Param('id') id: string){
+  getByStudents(@Param('id') id: string) {
     return this.paymentsService.getPaymentsByStudent(+id);
   }
-
-
 
   /**
    * Obtiene la lista de pagos asociados a los hijos del padre que ha iniciado sesión.

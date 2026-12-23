@@ -3,31 +3,31 @@
 
   <div class="flex items-center gap-4">
 
-<!--    ADMIN -->
-    <ng-container *ngIf="isAdmin">
+    <!--    ADMIN -->
+    @if (isAdmin) {
       <a routerLink="/admin" class="hover:underline">Dashboard</a>
       <a routerLink="/admin/users" class="hover:underline">Usuarios</a>
       <a routerLink="/admin/reports" class="hover:underline">Reportes</a>
-    </ng-container>
+    }
 
-<!--    SUPPORT O USER -->
-    <ng-container *ngIf="isSupport">
+    <!--    SUPPORT O USER -->
+    @if (isSupport) {
       <a routerLink="/support" class="hover:underline">Dashboard</a>
       <a routerLink="/support/debts" class="hover:underline">Deudas</a>
       <a routerLink="/support/payments" class="hover:underline">Pagos</a>
-    </ng-container>
+    }
 
     <!-- PARENT -->
-    <ng-container *ngIf="isParent">
+    @if (isParent) {
       <a routerLink="/parent" class="hover:underline">Inicio</a>
       <a routerLink="/parent/payments" class="hover:underline">Mis Pagos</a>
-    </ng-container>
+    }
 
     <!-- Logout -->
     <button
       (click)="logout()"
       class="ml-4 bg-red-600 hover:bg-red-700 px-3 py-1 rounded"
-    >
+      >
       Cerrar sesión
     </button>
 
@@ -35,20 +35,20 @@
 
 
 
-<!--  <div class="space-x-4 items-center">
-    <a routerLink="/" class="hover:underline">Inicio</a>
-    <a *ngIf="!authService.isAuthenticated()"
-      routerLink="/login"
-       class="hover:underline">
-      Login
-    </a>
-    <button
+  <!--  <div class="space-x-4 items-center">
+  <a routerLink="/" class="hover:underline">Inicio</a>
+  <a *ngIf="!authService.isAuthenticated()"
+    routerLink="/login"
+    class="hover:underline">
+    Login
+  </a>
+  <button
     *ngIf="authService.isAuthenticated()"
     (click)="logout()"
     class="hover:underline text-red-400">
-      Cerrar sesión
-    </button>
+    Cerrar sesión
+  </button>
 
-  </div>-->
+</div>-->
 
 </nav>

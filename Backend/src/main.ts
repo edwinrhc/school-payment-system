@@ -14,7 +14,7 @@ async function bootstrap() {
       forbidNonWhitelisted: true, // si llega un campo NO permitido, lanza Error
       transform: true, // Convierte tipo automáticamente (string -> number)
     }),
-  )
+  );
 
   // Filtro personalizado (Traducción de errores)
   app.useGlobalFilters(new SpanishBadRequestFilter());
@@ -30,13 +30,10 @@ async function bootstrap() {
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document);
 
-
   app.enableCors({
     origin: 'http://localhost:4200',
     credentials: true,
   });
-
-
 
   await app.listen(process.env.PORT ?? 3000);
 }

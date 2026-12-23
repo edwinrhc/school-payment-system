@@ -1,7 +1,7 @@
 import { Body, Controller, Post } from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { UserEntity } from '../users/entities/user.entity';
-import {  UserRole } from '@prisma/client';
+import { UserRole } from '@prisma/client';
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
@@ -17,12 +17,12 @@ export class AuthController {
   @ApiOperation({ summary: 'Registrar usuario' })
   @ApiResponse({ status: 201, description: 'Usuario registrado' })
   @ApiResponse({ status: 400, description: 'Datos inválidos' })
-  register(@Body() dto: RegisterDto){
+  register(@Body() dto: RegisterDto) {
     return this.authService.register(
       dto.name,
       dto.email,
       dto.password,
-      dto.role ?? UserRole.PARENT
+      dto.role ?? UserRole.PARENT,
     );
   }
 
@@ -43,5 +43,4 @@ export class AuthController {
   reset(@Body() dto: ResetPasswordDto) {
     return this.authService.resetPassword(dto.token, dto.newPassword);
   }
-
 }

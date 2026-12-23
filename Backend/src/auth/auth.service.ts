@@ -18,8 +18,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private prisma: PrismaService,
     private mailService: MailService,
-  ) {
-  }
+  ) {}
 
   /**
    * Registrar usuario
@@ -28,7 +27,12 @@ export class AuthService {
    * @param password
    * @param role
    */
-  async register(name: string, email: string, password: string, role: UserRole = UserRole.USER) {
+  async register(
+    name: string,
+    email: string,
+    password: string,
+    role: UserRole = UserRole.USER,
+  ) {
     const user = await this.usersService.createUser(
       name,
       email,
@@ -71,7 +75,6 @@ export class AuthService {
     };
   }
 
-
   /**
    * Olvidar contraseña
    * @param email
@@ -93,16 +96,10 @@ export class AuthService {
 
     const html = this.mailService.getResetPasswordTemplate(token);
 
-    await this.mailService.sendEmail(
-      email,
-      'Recuperación de contraseña',
-      html
-    );
+    await this.mailService.sendEmail(email, 'Recuperación de contraseña', html);
 
     return { message: 'Email enviado con instrucciones' };
-
   }
-
 
   /**
    * Recuperar contraseña
@@ -132,6 +129,4 @@ export class AuthService {
 
     return { message: 'Contraseña restablecida correctamente' };
   }
-
-
 }

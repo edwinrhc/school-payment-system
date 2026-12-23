@@ -11,4 +11,5 @@ Authorization: Bearer {{token}}
   "role": "admin",
   "isActive": true
 }
+
 ###

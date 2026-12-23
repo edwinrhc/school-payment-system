@@ -5,6 +5,6 @@ import { PrismaService } from '../prisma/prisma.service';
 
 @Module({
   controllers: [StudentsController],
-  providers: [StudentsService, PrismaService]
+  providers: [StudentsService, PrismaService],
 })
 export class StudentsModule {}

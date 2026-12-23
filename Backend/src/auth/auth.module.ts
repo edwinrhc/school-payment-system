@@ -7,20 +7,18 @@ import { JwtStrategy } from './strategies/jwt.strategy';
 import { PrismaService } from '../prisma/prisma.service';
 import { MailModule } from '../mail/mail.module';
 
-
 @Module({
   imports: [
     UsersModule,
     MailModule,
     JwtModule.register({
-      global:true,
+      global: true,
       secret: 'SUPER_SECRET_KEY',
       signOptions: { expiresIn: '2h' },
     }),
-
   ],
 
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, PrismaService]
+  providers: [AuthService, JwtStrategy, PrismaService],
 })
 export class AuthModule {}

@@ -8,6 +8,7 @@ Authorization: Bearer {{admin_token}}
   "amount": 250.50,
   "month": "Julio 2025"
 }
+
 ###
 
 
@@ -21,4 +22,5 @@ Authorization: Bearer {{admin_token}}
   "amount": 250.50,
   "month": "Julio 2025"
 }
+
 ###

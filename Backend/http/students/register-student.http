@@ -6,7 +6,7 @@ Authorization: Bearer {{token}}
 
 {
   "firstName": "Dayiro",
-  "lastName":"Alvis",
+  "lastName": "Alvis",
   "typeDoc": "DNI",
   "numDoc": "45438154",
   "grade": "5to grado",
@@ -21,7 +21,7 @@ Authorization: Bearer {{token}}
 
 {
   "firstName": "Dafne",
-  "lastName":"Alvis",
+  "lastName": "Alvis",
   "typeDoc": "DNI",
   "numDoc": "45438151",
   "grade": "4to grado",
@@ -36,7 +36,7 @@ Authorization: Bearer {{token}}
 
 {
   "firstName": "Yassiel",
-  "lastName":"Alvis",
+  "lastName": "Alvis",
   "typeDoc": "DNI",
   "numDoc": "45438152",
   "grade": "2to grado",

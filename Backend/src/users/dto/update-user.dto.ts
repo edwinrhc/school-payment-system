@@ -7,8 +7,7 @@ import {
   IsString,
 } from 'class-validator';
 
-
-export class UpdateUserDto{
+export class UpdateUserDto {
   @IsOptional()
   @IsString()
   name?: string;
@@ -18,11 +17,10 @@ export class UpdateUserDto{
   email?: string;
 
   @IsOptional()
-  @IsEnum(UserRole, { message:' El rol debe ser admin, user o parent ' })
+  @IsEnum(UserRole, { message: ' El rol debe ser admin, user o parent ' })
   role?: UserRole;
 
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
-
 }

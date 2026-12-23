@@ -29,7 +29,12 @@ export class UsersService {
    * @param password
    * @param role
    */
-  async createUser(name: string,email: string,password: string,role: UserRole = UserRole.USER){
+  async createUser(
+    name: string,
+    email: string,
+    password: string,
+    role: UserRole = UserRole.USER,
+  ) {
     // Validar que el email no exista
     const existing = await this.prisma.user.findUnique({
       where: { email },
@@ -54,7 +59,6 @@ export class UsersService {
     return rest;
   }
 
-
   /**
    * Actualizar usuario
    * @param id
@@ -62,43 +66,41 @@ export class UsersService {
    * @param updatedBy
    */
   async updateUser(id: number, dto: UpdateUserDto, updatedBy: number) {
-
     const existingUser = await this.prisma.user.findUnique({
-      where:{id},
+      where: { id },
     });
 
-    if(!existingUser){
+    if (!existingUser) {
       throw new NotFoundException('Usuario no encontrado');
     }
 
     // Validar email único
-    if(dto.email){
+    if (dto.email) {
       const emailExists = await this.prisma.user.findUnique({
-        where:{email:dto.email}
+        where: { email: dto.email },
       });
 
-      if(emailExists && emailExists.id !== id){
+      if (emailExists && emailExists.id !== id) {
         throw new BadRequestException('El email ya está registrado');
       }
     }
 
     return this.prisma.user.update({
-      where:{id},
-      data:{
+      where: { id },
+      data: {
         ...dto,
         updatedBy: updatedBy,
       },
-      select:{
-        id:true,
-        name:true,
-        email:true,
-        role:true,
-        isActive:true,
-        updatedBy:true,
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        isActive: true,
+        updatedBy: true,
       },
     });
   }
-
 
   /**
    * Actualizar contraseña
@@ -107,24 +109,28 @@ export class UsersService {
    * @param newPass
    * @param updatedBy
    */
-  async updatePassword(id: number, oldPass: string, newPass: string, updatedBy: number){
-    const user = await this.prisma.user.findUnique({where:{id}});
-    if(!user) throw new NotFoundException('Usuario no encontrado');
+  async updatePassword(
+    id: number,
+    oldPass: string,
+    newPass: string,
+    updatedBy: number,
+  ) {
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    if (!user) throw new NotFoundException('Usuario no encontrado');
 
-    const match = await bcrypt.compare(oldPass,user.password);
-    if(!match) throw new UnauthorizedException('Contraseña actual incorrecta');
+    const match = await bcrypt.compare(oldPass, user.password);
+    if (!match) throw new UnauthorizedException('Contraseña actual incorrecta');
 
-    const hash = await bcrypt.hash(newPass,10);
+    const hash = await bcrypt.hash(newPass, 10);
 
     await this.prisma.user.update({
-      where: {id},
-      data:{
+      where: { id },
+      data: {
         password: hash,
-        updatedBy: updatedBy
+        updatedBy: updatedBy,
       },
     });
-    return { message: 'Contraseña actualizada correctamente'};
-
+    return { message: 'Contraseña actualizada correctamente' };
   }
 
   /**
@@ -133,9 +139,9 @@ export class UsersService {
    * @param isActive
    * @param updatedBy
    */
-  async  updateStatus(id: number, isActive: boolean, updatedBy: number){
-    const user = await this.prisma.user.findUnique({where:{id}});
-    if(!user) throw new NotFoundException('Usuario no encontrado');
+  async updateStatus(id: number, isActive: boolean, updatedBy: number) {
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    if (!user) throw new NotFoundException('Usuario no encontrado');
 
     return this.prisma.user.update({
       where: { id },
@@ -150,9 +156,7 @@ export class UsersService {
         updatedAt: true,
       },
     });
-
   }
-
 
   /**
    * Listar usuarios
@@ -212,8 +216,4 @@ export class UsersService {
 
     return user;
   }
-
-
-
-
 }

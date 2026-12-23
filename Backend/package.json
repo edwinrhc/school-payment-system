@@ -4,6 +4,11 @@
   "description": "Backend del sistema de pagos escolares — NestJS + Prisma + JWT",
   "author": "",
   "private": true,
+  "engines": {
+    "node": ">=24.16.0 <25",
+    "npm": ">=11.13.0 <12"
+  },
+  "packageManager": "npm@11.13.0",
   "license": "UNLICENSED",
   "scripts": {
     "build": "nest build",
@@ -37,7 +42,8 @@
     "passport-jwt": "^4.0.1",
     "passport-local": "^1.0.0",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1"
+    "rxjs": "^7.8.1",
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

@@ -7,18 +7,19 @@ Content-Type: application/json
   "name": "Edwin",
   "email": "edwin@correo.com",
   "password": "123456",
-  "role":"admin"
+  "role": "admin"
 }
+
 ###
 ##Ejemplo 02
 POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-"name": "Ricardo",
-"email": "ricardo@correo.com",
-"password": "123456",
-"role":"admin"
+  "name": "Ricardo",
+  "email": "ricardo@correo.com",
+  "password": "123456",
+  "role": "admin"
 }
 
 ###
@@ -30,7 +31,7 @@ Content-Type: application/json
   "name": "Dayiro",
   "email": "dayiro@correo.com",
   "password": "123456",
-  "role":"user"
+  "role": "user"
 }
 
 
@@ -43,7 +44,7 @@ Content-Type: application/json
   "name": "Yassiel",
   "email": "yassiel@correo.com",
   "password": "123456",
-  "role":"user"
+  "role": "user"
 }
 
 
@@ -56,7 +57,7 @@ Content-Type: application/json
   "name": "Anali",
   "email": "anali@correo.com",
   "password": "123456",
-  "role":"admin"
+  "role": "admin"
 }
 
 
@@ -69,7 +70,7 @@ Content-Type: application/json
   "name": "Mathias",
   "email": "mathias@correo.com",
   "password": "123456",
-  "role":"user"
+  "role": "user"
 }
 
 ###
@@ -81,7 +82,7 @@ Content-Type: application/json
   "name": "Dafne",
   "email": "dafne@correo.com",
   "password": "123456",
-  "role":"parent"
+  "role": "parent"
 }
 
 

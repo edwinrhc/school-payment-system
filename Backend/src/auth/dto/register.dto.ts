@@ -10,12 +10,11 @@ import { ApiProperty } from '@nestjs/swagger';
 import { UserRole } from '@prisma/client';
 import { Transform } from 'class-transformer';
 
-
-
 export class RegisterDto {
   @ApiProperty({
     example: 'Edwin',
-    description: 'Nombre Completo del usuario' })
+    description: 'Nombre Completo del usuario',
+  })
   @IsString()
   @IsNotEmpty()
   name: string;
@@ -43,6 +42,6 @@ export class RegisterDto {
   })
   @IsOptional()
   @Transform(({ value }) => value?.toUpperCase()) // "admin" -> "ADMIN"
-  @IsEnum(UserRole, { message:' El rol debe ser admin, user o parent '})
+  @IsEnum(UserRole, { message: ' El rol debe ser admin, user o parent ' })
   role?: UserRole;
 }

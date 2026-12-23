@@ -1,4 +1,5 @@
 ### GET Listar pagos de los hijos del padre logueado
 GET http://localhost:3000/payments/me
 Authorization: Bearer {{parent_token}}
+
 ###

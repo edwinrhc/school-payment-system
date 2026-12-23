@@ -26,7 +26,6 @@ export class MailService {
     });
   }
 
-
   getResetPasswordTemplate(token: string) {
     const url = `http://localhost:3000/auth/reset-password?token=${token}`;
 
@@ -61,5 +60,4 @@ export class MailService {
   </div>
   `;
   }
-
 }

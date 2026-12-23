@@ -10,25 +10,21 @@ import { UserRole } from '@prisma/client';
 @Controller('dashboard')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class DashboardController {
-
   @Get()
   @ApiOperation({ summary: 'Dashboard general' })
-  index(){
+  index() {
     return {
-      message: 'Bienvenido al Dashboard'
-    }
+      message: 'Bienvenido al Dashboard',
+    };
   }
-
-
 
   @Get('admin')
   @Roles(UserRole.ADMIN)
   @ApiOperation({ summary: 'Dashboard exclusivo para administradores' })
-  adminOnly(){
+  adminOnly() {
     return {
-      message: 'Bienvenido es parte del grupo administradores pueden acceder a este recurso'
+      message:
+        'Bienvenido es parte del grupo administradores pueden acceder a este recurso',
     };
   }
-
-
 }

@@ -9,8 +9,6 @@ import { ConfigModule } from '@nestjs/config';
 import { MailModule } from './mail/mail.module';
 import { PaymentsModule } from './payments/payments.module';
 
-
-
 @Module({
   imports: [
     ConfigModule.forRoot({
